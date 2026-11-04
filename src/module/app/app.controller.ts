@@ -20,7 +20,7 @@ export class AppController {
       example: 'Hello World!',
     },
   })
-  getHello(): string {
-    return this.appService.getHello();
+  getHello(): Promise<[unknown[], unknown]> {
+    return this.appService.checkDatabase();
   }
 }

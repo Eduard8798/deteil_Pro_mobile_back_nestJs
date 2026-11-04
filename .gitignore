@@ -74,3 +74,4 @@ prisma/*.db-journal
 # Others
 # =====================
 *.tgz
+.neon

@@ -8,6 +8,7 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const configService = app.get(ConfigService);
   const port = Number(configService.get<string>('port')) || 3000;
+
   const apiVersion = configService.get<string>('api_version') ?? '0.0.1';
   const swaggerPath = 'api';
 
@@ -51,6 +52,7 @@ async function bootstrap() {
   });
 
   await app.listen(port);
+
 }
 
 void bootstrap();

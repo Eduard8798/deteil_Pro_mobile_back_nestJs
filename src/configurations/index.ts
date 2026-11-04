@@ -7,6 +7,7 @@ export default () => ({
   db_name: process.env.DB_NAME,
   secret_jwt: process.env.PRIVATE_KEY,
   refresh_jwt: process.env.REFRESH_PRIVATE_KEY,
+  database_url: process.env.DATABASE_URL,
   api_version:
     process.env.API_VERSION || process.env.npm_package_version || '0.0.1',
 });
