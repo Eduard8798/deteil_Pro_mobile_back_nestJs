@@ -1,21 +1,27 @@
 import { IsOptional, IsString } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
-export class CreateOrderDTO {
+class OrderPhotosDTO {
+  @ApiPropertyOptional({
+    type: [String],
+    minItems: 1,
+    maxItems: 3,
+    description:
+      'Ordered photo URLs. Required on creation unless url_photo is supplied.',
+  })
+  photo_urls?: string[];
+
+  @ApiPropertyOptional({ description: 'Legacy first photo URL.' })
+  url_photo?: string;
+}
+
+export class CreateOrderDTO extends OrderPhotosDTO {
   @ApiProperty({
     example: 'Interior cleaning and body polishing are needed.',
     description: 'Customer description of the detailing order.',
   })
   @IsString()
   message: string;
-
-  @ApiPropertyOptional({
-    example: 'https://example.com/car.jpg',
-    description: 'URL of the car photo or another order attachment.',
-  })
-  @IsOptional()
-  @IsString()
-  url_photo?: string;
 }
 
 export class GetOrderDTO {
@@ -27,7 +33,7 @@ export class GetOrderDTO {
   phone: string;
 }
 
-export class PatchOrderDTO {
+export class PatchOrderDTO extends OrderPhotosDTO {
   @ApiPropertyOptional({
     example: 'Please contact me after 18:00.',
     description: 'Updated order description.',
@@ -35,14 +41,6 @@ export class PatchOrderDTO {
   @IsOptional()
   @IsString()
   message?: string;
-
-  @ApiPropertyOptional({
-    example: 'https://example.com/updated-car.jpg',
-    description: 'Updated photo or attachment URL.',
-  })
-  @IsOptional()
-  @IsString()
-  url_photo?: string;
 }
 
 export class OrderResponseDTO {
@@ -71,6 +69,9 @@ export class OrderResponseDTO {
     description: 'URL of the car photo or attachment.',
   })
   url_photo: string | null;
+
+  @ApiProperty({ type: [String], nullable: true, maxItems: 3 })
+  photo_urls: string[] | null;
 
   @ApiProperty({
     example: 1,

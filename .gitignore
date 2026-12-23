@@ -49,6 +49,7 @@ coverage/
 # Tests
 # =====================
 *.spec.ts
+!src/module/order/order.service.spec.ts
 *.test.ts
 
 # =====================

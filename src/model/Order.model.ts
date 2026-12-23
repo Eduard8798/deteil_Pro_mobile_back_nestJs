@@ -12,6 +12,7 @@ interface OrderCreateAttrs {
     phone: string;
     message?: string;
     url_photo?: string;
+    photo_urls?: string[];
     user_id: number;
 }
 
@@ -43,7 +44,13 @@ export class Order extends Model<Order, OrderCreateAttrs> {
         type: DataType.STRING,
         allowNull: true,
     })
-    declare url_photo: string;
+    declare url_photo: string | null;
+
+    @Column({
+        type: DataType.ARRAY(DataType.TEXT),
+        allowNull: true,
+    })
+    declare photo_urls: string[] | null;
 
 
     @ForeignKey(() => User)
